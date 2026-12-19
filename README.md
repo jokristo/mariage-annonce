@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nos Noces — plateforme de sites de mariage
 
-## Getting Started
+Next.js 15 + Supabase (base, comptes, règles d'accès) + Cloudflare R2 (photos).
 
-First, run the development server:
+## Ce qu'il y a dedans
+- `/{slug}` : le site public d'un mariage, 4 concepts (cinéma, magazine, embarquement, wax)
+- `/admin` : espace admin (super-admin = josuekristo5@gmail.com, mariés, organisateurs)
+- RSVP par code invité personnel (lien `/{slug}?code=XXXX`), export CSV, envoi WhatsApp
+- `/demo` : mariage d'exemple (code invité de test : `DEMO2027`)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Mise en ligne (Vercel)
+1. Pousser ce dossier sur un dépôt GitHub, puis Vercel > Add New > Project > importer le dépôt.
+2. Ajouter les variables R2 de `.env.example` dans Vercel (Settings > Environment Variables).
+3. Déployer.
+
+## Supabase : à régler une fois
+Dashboard Supabase > Authentication > URL Configuration :
+- Site URL : l'adresse Vercel (ex. `https://nos-noces.vercel.app`)
+- Redirect URLs : `https://nos-noces.vercel.app/**`
+
+## Cloudflare R2 : bucket du cousin
+1. R2 > Create bucket (ex. `mariage-photos`).
+2. Settings > Public access : activer l'URL `r2.dev` (ou brancher un domaine) → c'est `R2_PUBLIC_URL`.
+3. R2 > Manage API tokens > Create token, permission *Object Read & Write* limitée à ce bucket
+   → `R2_ACCESS_KEY_ID` et `R2_SECRET_ACCESS_KEY`. L'Account ID est affiché sur la page R2.
+4. Settings > CORS policy du bucket :
+```json
+[{ "AllowedOrigins": ["https://nos-noces.vercel.app", "http://localhost:3000"],
+   "AllowedMethods": ["PUT", "GET"], "AllowedHeaders": ["Content-Type"], "MaxAgeSeconds": 3600 }]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Premier lancement
+1. Aller sur `/admin/login` > Créer un compte avec josuekristo5@gmail.com, confirmer l'email → super-admin.
+2. `+ Nouveau mariage`, remplir les onglets, passer en « Publié ».
+3. Les mariés créent leur compte, puis onglet Accès > ajouter leur email.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Développement local
+```
+npm install
+npm run dev
+```
