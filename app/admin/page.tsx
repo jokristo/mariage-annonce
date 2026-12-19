@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { supabaseServer } from "@/lib/supabase/server";
 import TopBar from "@/components/admin/TopBar";
 import NewWedding from "@/components/admin/NewWedding";
-import { fmtDate } from "@/lib/format";
+import { fmtDate, initials } from "@/lib/format";
 import type { Wedding } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -46,12 +46,14 @@ export default async function AdminHome() {
           </div>
         )}
         {weddings.map((w) => (
-          <a key={w.id} href={`/admin/${w.id}`} className="panel spread" style={{ textDecoration: "none", display: "flex" }}>
-            <div>
-              <strong style={{ fontSize: 18 }}>{w.partner1 || "?"} &amp; {w.partner2 || "?"}</strong>
-              <div className="hint">/{w.slug} · {w.wedding_date ? fmtDate(w.wedding_date, w.timezone) : "date à définir"}</div>
+          <a key={w.id} href={`/admin/${w.id}`} className="wed-card">
+            <span className="av" style={{ background: w.theme?.primary || "#18181B" }}>{initials(w.partner1, w.partner2)}</span>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="nm">{w.partner1 || "?"} &amp; {w.partner2 || "?"}</div>
+              <div className="sub">/{w.slug} · {w.wedding_date ? fmtDate(w.wedding_date, w.timezone) : "date à définir"}</div>
             </div>
             <span className={`pill ${w.status === "published" ? "green" : "amber"}`}>{w.status === "published" ? "Publié" : "Brouillon"}</span>
+            <span className="chev" aria-hidden="true">→</span>
           </a>
         ))}
       </div>

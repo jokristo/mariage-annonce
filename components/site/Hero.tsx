@@ -20,9 +20,7 @@ type Props = { w: Wedding; events: EventItem[]; hasRsvp: boolean };
 
 export default function Hero({ w, events, hasRsvp }: Props) {
   switch (w.concept) {
-    case "magazine": return <Magazine w={w} events={events} hasRsvp={hasRsvp} />;
     case "boarding": return <Boarding w={w} events={events} hasRsvp={hasRsvp} />;
-    case "wax": return <Wax w={w} events={events} hasRsvp={hasRsvp} />;
     default: return <Cinema w={w} events={events} hasRsvp={hasRsvp} />;
   }
 }
@@ -67,37 +65,6 @@ function Cinema({ w, events, hasRsvp }: Props) {
   );
 }
 
-function Magazine({ w, events, hasRsvp }: Props) {
-  const lines = [
-    { k: "Exclusif", v: w.tagline || "Le oui le plus attendu de l'année" },
-    { k: "Le jour J", v: w.wedding_date ? fmtDate(w.wedding_date, w.timezone) : "Date à venir" },
-    { k: "Au programme", v: events.slice(0, 3).map((e) => e.name).join(", ") || "Cérémonie et soirée" },
-  ];
-  return (
-    <header className="hero-mag">
-      <div className="mag-top">
-        <span>Édition spéciale</span>
-        <span>{w.wedding_date ? fmtShort(w.wedding_date, w.timezone) : ""}</span>
-        <span>N° 1 — Collector</span>
-      </div>
-      <div className="mag-mast">{w.partner1} <span>&amp;</span> {w.partner2}</div>
-      <div className="mag-cover">
-        <div>
-          {lines.slice(0, 2).map((l) => (
-            <div className="mag-line" key={l.k}><small>{l.k}</small><p>{l.v}</p></div>
-          ))}
-        </div>
-        <HeroBg w={w} className="mag-photo" />
-        <div>
-          <div className="mag-line"><small>{lines[2].k}</small><p>{lines[2].v}</p></div>
-          <div className="mag-line"><small>Compte à rebours</small>{w.wedding_date && <div style={{ marginTop: 10 }}><Countdown date={w.wedding_date} /></div>}</div>
-          <Actions hasRsvp={hasRsvp} />
-        </div>
-      </div>
-    </header>
-  );
-}
-
 function Boarding({ w, events, hasRsvp }: Props) {
   const first = events[0];
   const city = cityOf(first?.address) || "Destination";
@@ -134,23 +101,5 @@ function Boarding({ w, events, hasRsvp }: Props) {
         {w.wedding_date && <div style={{ display: "flex", justifyContent: "center", marginTop: 18 }}><Countdown date={w.wedding_date} /></div>}
       </div>
     </header>
-  );
-}
-
-function Wax({ w, hasRsvp }: Props) {
-  return (
-    <>
-      <div className="wax-band" />
-      <header className="hero-wax">
-        <div className="wax-mono">{initials(w.partner1, w.partner2).split("").join("·")}</div>
-        <p className="eyebrow">Nous nous marions</p>
-        <h1>{w.partner1}<span>&amp;</span>{w.partner2}</h1>
-        {w.wedding_date && <p className="cap" style={{ fontSize: 20, margin: "8px 0 24px" }}>{fmtDate(w.wedding_date, w.timezone)}</p>}
-        {w.tagline && <p className="lead" style={{ margin: "0 auto 26px" }}>{w.tagline}</p>}
-        <div style={{ display: "flex", justifyContent: "center" }}><Actions hasRsvp={hasRsvp} /></div>
-        {w.wedding_date && <div style={{ display: "flex", justifyContent: "center", marginTop: 26 }}><Countdown date={w.wedding_date} /></div>}
-        <HeroBg w={w} className="wax-photo" />
-      </header>
-    </>
   );
 }

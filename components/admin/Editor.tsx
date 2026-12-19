@@ -15,6 +15,14 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
+const TAB_LABEL = Object.fromEntries(TABS) as Record<Tab, string>;
+const GROUPS: { label: string; items: Tab[] }[] = [
+  { label: "Le site", items: ["general", "look", "sections"] },
+  { label: "Contenu", items: ["events", "story", "practical", "gifts", "photos"] },
+  { label: "Invités", items: ["guests", "guestbook"] },
+  { label: "Accès", items: ["access"] },
+];
+
 export default function Editor({ initial, isSuper }: { initial: Wedding; isSuper: boolean }) {
   const sb = supabaseBrowser();
   const [w, setW] = useState<Wedding>(initial);
@@ -56,7 +64,6 @@ export default function Editor({ initial, isSuper }: { initial: Wedding; isSuper
   }
 
   const tz = w.timezone || "Europe/Paris";
-  const tabs = TABS.filter(([k]) => k !== "access" || isSuper);
 
   return (
     <div className="admin-main">
@@ -75,9 +82,20 @@ export default function Editor({ initial, isSuper }: { initial: Wedding; isSuper
         </div>
       </div>
 
-      <div className="tabs">
-        {tabs.map(([k, label]) => <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{label}</button>)}
-      </div>
+      <div className="ed">
+        <aside className="ed-nav">
+          {GROUPS.map((g) => {
+            const items = g.items.filter((k) => k !== "access" || isSuper);
+            if (!items.length) return null;
+            return (
+              <div className="ed-group" key={g.label}>
+                <div className="ed-group-label">{g.label}</div>
+                {items.map((k) => <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{TAB_LABEL[k]}</button>)}
+              </div>
+            );
+          })}
+        </aside>
+        <div className="ed-content">
 
       {tab === "general" && (
         <div className="panel">
@@ -311,6 +329,8 @@ export default function Editor({ initial, isSuper }: { initial: Wedding; isSuper
       {tab === "photos" && <Photos weddingId={w.id} notify={notify} />}
       {tab === "guestbook" && <GuestbookAdmin weddingId={w.id} />}
       {tab === "access" && isSuper && <Access weddingId={w.id} notify={notify} />}
+        </div>
+      </div>
 
       {toast && <div className="toast">{toast}</div>}
     </div>

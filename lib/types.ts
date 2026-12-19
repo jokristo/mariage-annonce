@@ -1,4 +1,4 @@
-export type Concept = "cinema" | "magazine" | "boarding" | "wax";
+export type Concept = "cinema" | "boarding";
 
 export type Theme = { primary: string; accent: string; background: string; text: string };
 export type Color = { name: string; hex: string };
@@ -69,7 +69,5 @@ export const SECTION_LABELS: Record<SectionKey, string> = {
 
 export const CONCEPTS: { key: Concept; label: string; theme: Theme }[] = [
   { key: "cinema", label: "Avant-première de cinéma", theme: { primary: "#B3122E", accent: "#D9B36C", background: "#0D0C0F", text: "#F4EFE6" } },
-  { key: "magazine", label: "Couverture de magazine", theme: { primary: "#141414", accent: "#86897B", background: "#FAFAF8", text: "#141414" } },
   { key: "boarding", label: "Carte d'embarquement", theme: { primary: "#1F3A5F", accent: "#E07A5F", background: "#EEF2F5", text: "#14213D" } },
-  { key: "wax", label: "Élégance africaine", theme: { primary: "#7A2E1D", accent: "#C99A2E", background: "#FBF5EA", text: "#2B1A12" } },
 ];

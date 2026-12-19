@@ -55,7 +55,7 @@ export default async function WeddingPage({ params }: { params: Promise<{ slug: 
   const d = await load(slug);
   if (!d) notFound();
   const { w, events, hotels, faqs, pays, photos, book } = d;
-  const t = CONCEPT_TITLES[w.concept] || CONCEPT_TITLES.wax;
+  const t = CONCEPT_TITLES[w.concept] || CONCEPT_TITLES.cinema;
 
   const hasDress = events.some((e) => e.dresscode_text || (e.dresscode_colors || []).length);
   const available: Record<SectionKey, boolean> = {
@@ -296,7 +296,6 @@ export default async function WeddingPage({ params }: { params: Promise<{ slug: 
           {w.verse_ref && <p className="eyebrow">{w.verse_ref}</p>}
         </section>
       )}
-      {w.concept === "wax" && <div className="wax-band" />}
       <footer className="footer">
         {w.partner1} &amp; {w.partner2} · {w.wedding_date ? fmtDate(w.wedding_date, w.timezone, { year: "numeric" }) : ""}
       </footer>

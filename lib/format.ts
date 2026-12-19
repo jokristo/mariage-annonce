@@ -23,17 +23,9 @@ export const CONCEPT_TITLES: Record<Concept, Record<SectionKey, string>> = {
     story: "Le synopsis", events: "À l'affiche", dresscode: "Costumes", rsvp: "Réservez votre place",
     hotels: "Où dormir", gifts: "Soutenir la production", gallery: "Coulisses", faq: "Questions du public", guestbook: "Critiques",
   },
-  magazine: {
-    story: "L'interview", events: "Au sommaire", dresscode: "Le style", rsvp: "Répondez-nous",
-    hotels: "Carnet d'adresses", gifts: "Nos envies", gallery: "Le shooting", faq: "Courrier des lecteurs", guestbook: "Mots doux",
-  },
   boarding: {
     story: "Journal de bord", events: "Itinéraire", dresscode: "Tenue à bord", rsvp: "Enregistrement",
     hotels: "Escales", gifts: "Bagages à main", gallery: "Souvenirs de voyage", faq: "Infos passagers", guestbook: "Messages des passagers",
-  },
-  wax: {
-    story: "Notre histoire", events: "Le programme", dresscode: "Dress code", rsvp: "Confirmez votre présence",
-    hotels: "Hébergement", gifts: "Cadeaux & contributions", gallery: "Galerie", faq: "Questions fréquentes", guestbook: "Livre d'or",
   },
 };
 

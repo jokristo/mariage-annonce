@@ -57,7 +57,7 @@ create table if not exists public.weddings (
   notify_email     text,
   video_url        text,
   constraint weddings_status_check  check (status = any (array['draft','published'])),
-  constraint weddings_concept_check check (concept = any (array['cinema','magazine','boarding','wax'])),
+  constraint weddings_concept_check check (concept = any (array['cinema','boarding'])),
   constraint weddings_slug_check    check (slug ~ '^[a-z0-9-]{3,80}$')
 );
 

@@ -6,6 +6,14 @@
 
 ---
 
+> ⚠️ **2026-12-19 — Périmètre réduit à 2 univers.** La plateforme ne propose plus que **🎬 Cinéma** et **✈️ Embarquement**. Les concepts **📰 Magazine** et **🎨 Wax** ont été **retirés** du produit (code + médias + CSS + contrainte DB, migration `0003`). Leurs sections ci-dessous (§2, §5, §7) sont **conservées comme archive de recherche** mais ne sont plus actives — ignore-les pour l'implémentation. Voir [PROJET.md](./PROJET.md) §5 + journal du 2026-12-19.
+
+> 🚫 **Règles dures (feedback 2026-12-19) — ne jamais enfreindre dans le copy et l'UI livrés :**
+> 1. **Aucun tiret cadratin `—`** dans les textes visibles : ça « sent l'IA ». Utiliser point, virgule, deux-points, ou reformuler. (Les middots `·` restent admis.)
+> 2. **Aucun micro-label en capitales au-dessus des grands titres** (« eyebrow » / kicker type `DEUX UNIVERS`, `FONCTIONNALITÉS`, `SITES DE MARIAGE · FRANCE`) : tic d'IA. On mène **directement avec le grand titre**. Le senior s'en passe.
+>
+> S'applique rétroactivement (landing nettoyée le 2026-12-19). À vérifier avant toute livraison de copy/UI.
+
 ## 0. Diagnostic en une page
 
 La base est **déjà au-dessus de la moyenne** : 4 concepts éditoriaux distincts, pas de dégradé violet, pas de glassmorphism, vraie typographie. Ce n'est **pas** un template générique.
@@ -32,7 +40,7 @@ Ce que les designers seniors font à la place (synthèse de [Slopstrap — 9 tel
 | T1 | `.card { border-radius: 18px; border: 1px }` + `.grid auto-fit minmax(260px,1fr)` sur tous les concepts | « Tout le monde a la même grille de cartes arrondies » | **Un seul rayon, petit (4–6px) ou 0px**, cohérent. Hiérarchie par la typo et la position, **pas par l'élévation** (Kinfolk = 0px, zéro ombre). Grilles **différentes par concept**. |
 | T2 | `.btn { border-radius: 999px }` partout | Bouton pilule plein = réflexe framework | Garder la pilule pour l'action principale ; ailleurs, **liens texte filet** (surtout Magazine) et boutons à angle vif (Magazine/Cinéma). |
 | T3 | `.section { padding: 96px 0 }` uniforme | Rythme « métronome » régulier | **Contraste de rythme** : sections respirantes vs sections denses. Casser la largeur à un moment choisi (une bande full-width). |
-| T4 | `.eyebrow { letter-spacing:.28em; text-transform:uppercase }` à chaque section | Micro-label capitale espacé = tic d'IA quand systématique | Le garder **rare** et signifiant ; en Magazine, le passer en **micro-label mono** (caption), pas en capitale partout. |
+| T4 | `.eyebrow { letter-spacing:.28em; text-transform:uppercase }` au-dessus des titres | Micro-label capitale espacé = tic d'IA | **Interdit (règle dure 2026-12-19) : aucun eyebrow/kicker au-dessus d'un grand titre.** Mener directement avec le titre. |
 | T5 | `<img>` bruts (cover, galerie) | Photo stock « telle quelle » | **Direction artistique** par concept : grain + désaturation (Cinéma/Magazine), recadrage fort, plein-cadre `100vw`, texte dans le négatif. |
 | T6 | Hover `translateY(-1px)` seul | Statique | **Révélations rythmées au scroll** (fondu/clip), sobres — jamais de pulsation ambiante ni de blobs flottants. |
 | T7 | Concept = hero uniquement | Le thème « meurt » au scroll | **Porter le motif dans tout le document** (voir §2). |
@@ -63,7 +71,7 @@ Chaque thème : état actuel → références réelles → recommandations concr
 4. **Type** : garder Bebas, ou monter en gamme vers **Anton** (très proche de Druk, gratuit, idéal blanc-sur-photo). Corps en serif (Lora/Playfair) pour le contraste « carte-titre ».
 5. **Tokens** : base `#0D0C0F`, accent ambre `#C8A96E`, rouge `#B3122E` en touche ; grain + faisceau diagonal ; titres ultra-condensés, corps serif.
 
-### 📰 MAGAZINE — couverture éditoriale (Vogue / Kinfolk)  ✅ IMPLÉMENTÉ (2026-12-04)
+### 📰 MAGAZINE — couverture éditoriale (Vogue / Kinfolk)  🗄️ RETIRÉ (2026-12-19) — archive
 > Refonte faite via surcharges `.c-magazine` (globals.css) + palette par défaut monochrome/sauge (`CONCEPTS` dans types.ts). Markup partagé inchangé → zéro impact sur les autres concepts. Rendu validé au navigateur sur `/demo`. Appliqué : angles vifs (radius 0), zéro carte/ombre, **liens texte filet** au lieu des pilules, **micro-labels mono**, échelle typo éditoriale (h2 jusqu'à 78px italique), grille respirée, **photos désaturées** (couleur au survol), masthead nav mono. Reste possible plus tard : vraie grille multi-colonnes pour « notre histoire », lettrines, folios/numéros de page.
 
 **Actuel (avant refonte)** : masthead + Playfair italique, cartes « débordées » (bordure basse seule) — bonne intuition. **Problème** : ça restait proche du squelette commun.
@@ -91,7 +99,7 @@ Chaque thème : état actuel → références réelles → recommandations concr
 4. **Porter le motif** : perforations/notches CSS (radial-gradient) sur les séparateurs ; **programme = itinéraire** (gates/escales) ; hôtels = « escales » ; étiquettes-bagage pour la galerie.
 5. **Tokens** : fond `#EEF2F5`→ivoire, un accent (corail `#E07A5F` ou bleu encre), mono **IBM Plex Mono / Space Mono** pour data + Karla/Cormorant pour noms.
 
-### 🎨 WAX — élégance africaine  ✅ IMPLÉMENTÉ (2026-12-04)
+### 🎨 WAX — élégance africaine  🗄️ RETIRÉ (2026-12-19) — archive
 > Fait : **hero vidéo** (bougie, lumière chaude) dans la photo arche à filet or ; **panneaux crème à filet or** (radius 10), **labels serif italique** (fini la capitale tracée), horaires/titres terracotta, motif or gardé en **séparateur discret** (restraint). Palette jewel sur crème. Validé navigateur.
 
 **Actuel (avant refonte)** : médaillon monogramme + bande wax + Cormorant. **Risque** : le wax en « papier peint » → kitsch.

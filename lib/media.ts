@@ -19,20 +19,10 @@ export const CONCEPT_MEDIA: Record<Concept, ConceptMedia> = {
     image: img(32763282), // rideau de velours rouge
     gallery: [img(20728625), img(11297768), img(32763282)], // projecteur, lumières de ville, rideau
   },
-  magazine: {
-    video: "https://videos.pexels.com/video-files/6109240/6109240-hd_1920_1080_25fps.mp4", // fleur en gros plan
-    image: img(20087125), // fleur blanche délicate
-    gallery: [img(18444201), img(11065504), img(20087125)], // lin, vaisselle minimaliste, fleur
-  },
   boarding: {
     video: "https://videos.pexels.com/video-files/15063279/15063279-hd_1920_1080_60fps.mp4", // hublot au-dessus des nuages
     image: img(4815143), // nuages depuis le hublot (léger)
     gallery: [img(5863541), img(11577095), img(16381917, "png")], // sac/carte/billets, littoral vu du ciel, nuages
-  },
-  wax: {
-    video: "https://videos.pexels.com/video-files/4524039/4524039-hd_1920_1080_30fps.mp4", // bougie, lumière chaude
-    image: img(35633192), // tissu wax africain
-    gallery: [img(37187492), img(15321060), img(35633192)], // guirlandes de soucis, terre cuite, wax
   },
 };
 
