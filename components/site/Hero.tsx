@@ -1,7 +1,9 @@
 import type { EventItem, Wedding } from "@/lib/types";
 import { fmtDate, fmtShort, fmtTime, initials } from "@/lib/format";
-import { heroImage, heroVideo } from "@/lib/media";
+import { heroImage, heroVideo, CONCEPT_MEDIA, CINEMA_TRAILER } from "@/lib/media";
 import Countdown from "./Countdown";
+import CinemaIntro from "./CinemaIntro";
+import TrailerButton from "./TrailerButton";
 
 function cityOf(address?: string | null) {
   return address?.split(",").pop()?.replace(/\d{4,6}/g, "").trim() || "";
@@ -25,24 +27,16 @@ export default function Hero({ w, events, hasRsvp }: Props) {
   }
 }
 
-function Actions({ hasRsvp }: { hasRsvp: boolean }) {
-  return (
-    <div className="actions" style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "inherit" }}>
-      {hasRsvp && <a className="btn" href="#rsvp">Confirmer ma présence</a>}
-      <a className="btn ghost" href="#events">Voir le programme</a>
-    </div>
-  );
-}
-
 function Cinema({ w, events, hasRsvp }: Props) {
   const year = w.wedding_date ? fmtDate(w.wedding_date, w.timezone, { year: "numeric" }) : "";
   const city = cityOf(events[0]?.address);
   return (
     <>
+      <CinemaIntro a={w.partner1} b={w.partner2} />
       <header className="hero-cinema">
         <HeroBg w={w} />
         <div className="inner">
-          <span className="label"><b>Avant-première</b> Bientôt au cinéma de la vie</span>
+          <span className="cine-badge"><i>{initials(w.partner1, w.partner2)}</i> Un film original</span>
           <h1>{w.partner1} <em>&amp;</em><br />{w.partner2}</h1>
           <div className="meta">
             {year && <span>{year}</span>}
@@ -52,7 +46,11 @@ function Cinema({ w, events, hasRsvp }: Props) {
             {city && <span>{city}</span>}
           </div>
           {w.tagline && <p className="tag">{w.tagline}</p>}
-          <Actions hasRsvp={hasRsvp} />
+          <div className="actions" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <TrailerButton src={w.video_url || CINEMA_TRAILER} title={`${w.partner1} & ${w.partner2}`} />
+            {hasRsvp && <a className="btn" href="#rsvp">Confirmer ma présence</a>}
+            <a className="btn ghost" href="#events">Voir le programme</a>
+          </div>
           {w.wedding_date && <Countdown date={w.wedding_date} />}
         </div>
       </header>
@@ -61,6 +59,21 @@ function Cinema({ w, events, hasRsvp }: Props) {
         <strong>{w.partner1} · {w.partner2}</strong>
         Avec la participation exceptionnelle de nos familles et amis
       </div>
+      {events.length > 0 && (
+        <section className="cine-episodes">
+          <h2 className="cine-row-title">Épisodes de la saison</h2>
+          <div className="cine-rail">
+            {events.map((e, i) => (
+              <a className="cine-tile" href="#events" key={e.id}
+                style={{ backgroundImage: `linear-gradient(0deg, rgba(10,9,12,.94), rgba(10,9,12,.1) 55%, rgba(10,9,12,.45)), url(${CONCEPT_MEDIA.cinema.gallery[i % CONCEPT_MEDIA.cinema.gallery.length]})` }}>
+                <span className="cine-ep">Épisode {i + 1}</span>
+                <strong>{e.name}</strong>
+                <span className="cine-ep-meta">{[e.starts_at ? fmtTime(e.starts_at, w.timezone) : "", cityOf(e.address)].filter(Boolean).join(" · ")}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }

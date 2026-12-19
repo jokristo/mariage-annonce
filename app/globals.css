@@ -105,7 +105,7 @@ input, textarea, select { font: inherit; }
 .music-btn { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 18px; }
 
 /* ---------- CONCEPT : CINÉMA ---------- */
-.c-cinema { --display: "Bebas Neue", Impact, sans-serif; }
+.c-cinema { --display: "Anton", "Bebas Neue", Impact, sans-serif; }
 .c-cinema .btn:not(.ghost) { color: var(--text); }
 .c-cinema .h2 { letter-spacing: .02em; font-weight: 400; font-size: clamp(44px, 8vw, 84px); }
 .c-cinema .card h3, .c-cinema .event h3 { font-weight: 400; letter-spacing: .03em; font-size: 30px; }
@@ -133,8 +133,8 @@ input, textarea, select { font: inherit; }
 .hero-cinema .bg.empty { background: radial-gradient(1200px 600px at 70% 30%, color-mix(in srgb, var(--primary) 45%, transparent), transparent 60%), var(--bg); }
 .hero-cinema::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg) 6%, color-mix(in srgb, var(--bg) 60%, transparent) 45%, transparent 75%), linear-gradient(90deg, color-mix(in srgb, var(--bg) 85%, transparent), transparent 70%); }
 .hero-cinema .inner { position: relative; z-index: 2; padding: 0 24px 80px; max-width: 1080px; margin: 0 auto; width: 100%; }
-.hero-cinema .label { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); }
-.hero-cinema .label b { background: var(--primary); color: var(--text); padding: 3px 8px; border-radius: 4px; letter-spacing: .12em; }
+.hero-cinema .cine-badge { display: inline-flex; align-items: center; gap: 11px; font-family: "Space Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: color-mix(in srgb, var(--text) 78%, transparent); }
+.hero-cinema .cine-badge i { font-family: var(--display); font-style: normal; font-size: 19px; line-height: 1; letter-spacing: .02em; color: var(--text); background: var(--primary); padding: 3px 9px 2px; border-radius: 4px; }
 .hero-cinema h1 { font-family: var(--display); font-weight: 400; font-size: clamp(64px, 14vw, 170px); line-height: .88; margin: 18px 0 14px; }
 .hero-cinema h1 em { font-style: normal; color: var(--primary); }
 .hero-cinema .meta { display: flex; flex-wrap: wrap; gap: 10px 18px; color: var(--muted); font-size: 14px; margin-bottom: 22px; }
@@ -148,6 +148,85 @@ input, textarea, select { font: inherit; }
 .ticket .stub { border-left: 2px dashed var(--line); padding: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: color-mix(in srgb, var(--primary) 18%, transparent); }
 .ticket .stub b { font-family: var(--display); font-size: 40px; line-height: 1; }
 @media (max-width: 680px) { .ticket { grid-template-columns: 1fr; } .ticket .stub { border-left: 0; border-top: 2px dashed var(--line); } }
+
+/* Intro cinéma : ident monogramme qui s'ouvre comme un générique de streaming (ident maison, aucun logo tiers) */
+.cine-intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  background: radial-gradient(130% 90% at 50% 45%, #141216 0%, #0A090C 55%, #050406 100%); }
+.cine-intro.done { animation: cineOut .7s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes cineOut { to { opacity: 0; transform: scale(1.14); visibility: hidden; } }
+
+.cine-ident { position: relative; text-align: center; padding: 0 24px; }
+.cine-mono { position: relative; font-family: var(--display); font-weight: 400; line-height: .9;
+  font-size: clamp(90px, 22vw, 250px); letter-spacing: .01em; display: inline-flex; align-items: baseline; justify-content: center;
+  color: color-mix(in srgb, var(--accent, #D9B36C) 90%, #fff); }
+.cine-mono .ini { display: inline-block; opacity: 0; transform: translateY(14px) scale(1.18); filter: blur(6px);
+  animation: cineLetter .9s cubic-bezier(.16, .8, .3, 1) forwards; }
+.cine-mono .i1 { animation-delay: .15s; }
+.cine-mono .i2 { animation-delay: .34s; }
+.cine-mono .amp { display: inline-block; font-size: .5em; margin: 0 .05em; color: var(--primary, #B3122E);
+  opacity: 0; transform: scale(.4); animation: cineAmp .7s cubic-bezier(.2, 1.2, .3, 1) .5s forwards; }
+@keyframes cineLetter { to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes cineAmp { to { opacity: 1; transform: scale(1); } }
+/* Faisceau lumineux qui balaie le monogramme une fois */
+.cine-ident::after { content: ""; position: absolute; inset: -30% -45%; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(104deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%);
+  transform: translateX(-120%); animation: cineSweep 1.15s ease .55s both; }
+@keyframes cineSweep { to { transform: translateX(120%); } }
+
+.cine-tag { margin-top: 20px; padding-left: .5em; font-family: "Space Mono", ui-monospace, monospace; letter-spacing: .5em;
+  text-transform: uppercase; font-size: clamp(10px, 1.4vw, 13px); color: color-mix(in srgb, var(--text, #F4EFE6) 78%, transparent);
+  opacity: 0; transform: translateY(6px); animation: cineReveal .7s ease 1.05s forwards; }
+.cine-skip { position: fixed; right: 20px; bottom: 18px; z-index: 1; border: 1px solid color-mix(in srgb, #fff 22%, transparent);
+  background: color-mix(in srgb, #000 35%, transparent); color: color-mix(in srgb, #fff 82%, transparent); border-radius: 999px;
+  padding: 7px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: 0; animation: cineReveal .5s ease 1.3s forwards; }
+.cine-skip:hover { color: #fff; border-color: #fff; }
+@keyframes cineReveal { to { opacity: .9; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .cine-intro { display: none; } }
+
+/* Hero cinéma : étalonnage chaud rouge/or + letterbox renforcé + zoom lent (Ken Burns) */
+.c-cinema .hero-cinema .bg { filter: saturate(1.08) contrast(1.06) brightness(.9); }
+.c-cinema .hero-cinema::before { box-shadow: inset 0 92px 70px -46px #000, inset 0 -110px 80px -46px #000; opacity: .62; }
+.c-cinema .hero-cinema::after { background:
+  linear-gradient(0deg, var(--bg) 8%, color-mix(in srgb, var(--bg) 55%, transparent) 42%, transparent 72%),
+  linear-gradient(90deg, color-mix(in srgb, var(--bg) 88%, transparent), transparent 68%),
+  radial-gradient(1000px 520px at 78% 22%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 62%),
+  radial-gradient(760px 440px at 10% 88%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%); }
+@media (prefers-reduced-motion: no-preference) {
+  .c-cinema .hero-cinema .bg { animation: cineKen 28s ease-in-out infinite alternate; }
+  @keyframes cineKen { from { transform: scale(1.06); } to { transform: scale(1.18) translate(-1.5%, -1.2%); } }
+}
+
+/* Bouton « Bande-annonce » (play clair façon plateforme) */
+.cine-play { display: inline-flex; align-items: center; gap: 9px; padding: 12px 22px; border-radius: 999px; border: 0;
+  background: #F4EFE6; color: #141115; font-weight: 700; font-size: 15px; letter-spacing: .01em; cursor: pointer;
+  transition: transform .15s ease, background .15s ease; }
+.cine-play:hover { transform: translateY(-1px); background: #fff; }
+.cine-play svg { width: 16px; height: 16px; }
+
+/* Modal bande-annonce plein écran */
+.cine-modal { position: fixed; inset: 0; z-index: 10000; background: #050406; display: grid; place-items: center; cursor: pointer; }
+.cine-modal video { width: 100%; height: 100%; object-fit: cover; }
+.cine-modal .veil { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 100% at 50% 50%, transparent 52%, rgba(0,0,0,.6)); }
+.cine-modal .close { position: absolute; top: 18px; right: 20px; z-index: 2; cursor: pointer; border: 1px solid color-mix(in srgb, #fff 24%, transparent);
+  background: color-mix(in srgb, #000 42%, transparent); color: #fff; border-radius: 999px; padding: 8px 16px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.cine-modal .close:hover { border-color: #fff; }
+.cine-modal .cap { position: absolute; left: 26px; bottom: 24px; z-index: 2; font-family: var(--display); font-size: clamp(22px, 4vw, 46px); color: #fff; letter-spacing: .02em; }
+
+/* Rangée « épisodes » façon plateforme (programme en vignettes-posters) */
+.cine-episodes { max-width: 1180px; margin: 0 auto; padding: 4px 24px 46px; }
+.cine-row-title { font-family: var(--body); font-size: 18px; font-weight: 700; letter-spacing: .01em; margin: 0 0 16px; }
+.cine-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.cine-rail::-webkit-scrollbar { height: 6px; }
+.cine-rail::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text) 20%, transparent); border-radius: 3px; }
+.cine-tile { scroll-snap-align: start; position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 150px; padding: 16px; border-radius: 8px; background-size: cover; background-position: center; text-decoration: none;
+  color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.cine-tile:hover { transform: translateY(-3px) scale(1.012); border-color: var(--accent); box-shadow: 0 20px 40px -24px rgba(0,0,0,.7); }
+.cine-tile .cine-ep { font-family: "Space Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.cine-tile strong { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.02; margin: 4px 0 2px; letter-spacing: .01em; }
+.cine-tile .cine-ep-meta { font-size: 12px; color: color-mix(in srgb, var(--text) 72%, transparent); }
 
 /* ---------- CONCEPT : EMBARQUEMENT ---------- */
 .c-boarding { --display: "Playfair Display", Georgia, serif; }

@@ -26,6 +26,10 @@ export const CONCEPT_MEDIA: Record<Concept, ConceptMedia> = {
   },
 };
 
+// Bande-annonce par défaut du concept cinéma (si le mariage n'a pas sa propre vidéo).
+// Pexels, licence commerciale OK, CDN vérifié. Intérieur de salle de cinéma (fauteuils rouges).
+export const CINEMA_TRAILER = "https://videos.pexels.com/video-files/3134589/3134589-hd_1920_1080_24fps.mp4";
+
 export function heroImage(concept: Concept, coverUrl: string | null): string {
   return coverUrl || CONCEPT_MEDIA[concept]?.image || "";
 }
